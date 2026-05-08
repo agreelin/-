@@ -42,6 +42,7 @@ const routes = [
       { path: '', redirect: '/home' },
       { path: 'home', component: HomeView, meta: { title: '首页' } },
       { path: 'notes', component: NoteListView, meta: { title: '笔记' } },
+      { path: 'favorites', component: NoteListView, meta: { title: '收藏笔记', favoritesOnly: true } },
       { path: 'notes/new', component: NoteEditView, meta: { title: '新建笔记' } },
       { path: 'notes/:id', component: NoteDetailView, meta: { title: '笔记详情' } },
       { path: 'notes/:id/edit', component: NoteEditView, meta: { title: '编辑笔记' } },

@@ -31,6 +31,7 @@ const form = reactive({
   categoryId: 0,
   tags: [],
   status: 0,
+  isStarred: 0,
 })
 const saveMessage = ref('')
 const assetUploading = ref(false)
@@ -59,7 +60,7 @@ const { saveStatus, triggerSave, saveImmediately } = useAutoSave(async () => {
     categoryId: Number(form.categoryId || 0),
     status: Number(form.status),
     isTop: 0,
-    isStarred: 0,
+    isStarred: Number(form.isStarred || 0),
     tagIds: [],
   }
 
@@ -145,6 +146,7 @@ async function loadDetail(id) {
         ? data.tags.split(',').map((item) => item.trim()).filter(Boolean)
         : []
     form.status = typeof data.status === 'number' ? data.status : 0
+    form.isStarred = typeof data.isStarred === 'number' ? data.isStarred : 0
   }
   if (b.code === 200) {
     backlinks.value = b.data || []
@@ -407,7 +409,7 @@ useKeyboard((event) => {
 })
 
 watch(
-  () => [form.title, form.content, form.categoryId, form.tags.join(','), form.status],
+  () => [form.title, form.content, form.categoryId, form.tags.join(','), form.status, form.isStarred],
   () => {
     if (!ready.value) {
       return
@@ -432,7 +434,7 @@ watch(
   () => route.params.id,
   async (id) => {
     ready.value = false
-    Object.assign(form, { title: '', content: '', categoryId: 0, tags: [], status: 0 })
+    Object.assign(form, { title: '', content: '', categoryId: 0, tags: [], status: 0, isStarred: 0 })
     backlinks.value = []
     noteId.value = null
     if (id) {
@@ -472,6 +474,9 @@ onMounted(loadBase)
       <button class="btn" @click="aiVisible = !aiVisible">AI（{{ aiShortcutText }}）</button>
       <button class="btn" @click="form.status = form.status === 1 ? 0 : 1">
         {{ form.status === 1 ? '已发布' : '草稿' }}
+      </button>
+      <button class="btn" @click="form.isStarred = form.isStarred === 1 ? 0 : 1">
+        {{ form.isStarred === 1 ? '已收藏' : '收藏' }}
       </button>
       <button class="btn save" @click="saveNow">保存</button>
     </header>

@@ -15,6 +15,7 @@ const authStore = useAuthStore()
 const menus = [
   { path: '/home', label: '首页', icon: '🏠' },
   { path: '/notes', label: '所有笔记', icon: '📝' },
+  { path: '/favorites', label: '收藏笔记', icon: '★' },
   { path: '/trash', label: '回收站', icon: '🗑️' },
   { path: '/graph', label: '知识图谱', icon: '🕸️' },
   { path: '/search', label: '笔记搜索', icon: '🔎' },

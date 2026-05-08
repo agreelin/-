@@ -4,6 +4,10 @@ export function getRecentNotes() {
   return request.get('/api/notes/recent')
 }
 
+export function getStarredNotes() {
+  return request.get('/api/notes/starred')
+}
+
 export function getNoteList(params) {
   return request.get('/api/notes', { params })
 }

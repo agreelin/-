@@ -1,6 +1,6 @@
 <script setup>
 import { addCategory, getCategoryTree, removeCategory, updateCategory } from '@/api/category'
-import { deleteNote, getBacklinks, getNoteDetail, getNoteList } from '@/api/note'
+import { deleteNote, getBacklinks, getNoteDetail, getNoteList, toggleNoteStar } from '@/api/note'
 import CategoryTree from '@/components/category/CategoryTree.vue'
 import BacklinkPanel from '@/components/note/BacklinkPanel.vue'
 import NoteCard from '@/components/note/NoteCard.vue'
@@ -12,14 +12,18 @@ const query = reactive({
   pageNum: 1,
   pageSize: 20,
   sortBy: 'updateTime',
+  isStarred: null,
 })
 
+const route = useRoute()
 const categoryTree = ref([])
 const noteList = ref([])
 const currentNote = ref(null)
 const backlinks = ref([])
 const loading = ref(false)
 const renameTargetId = ref(0)
+const favoritesMode = computed(() => route.meta.favoritesOnly === true)
+const starButtonText = computed(() => (currentNote.value?.isStarred === 1 ? '已收藏' : '收藏'))
 
 async function loadCategories() {
   const response = await getCategoryTree()
@@ -46,11 +50,16 @@ function findCategoryNodeById(list, id) {
 async function loadNotes() {
   loading.value = true
   try {
+    query.isStarred = favoritesMode.value ? 1 : null
     const response = await getNoteList(query)
     if (response.code !== 200) {
       return
     }
     noteList.value = response.data?.records || []
+    if (currentNote.value && !noteList.value.some((note) => note.id === currentNote.value.id)) {
+      currentNote.value = null
+      backlinks.value = []
+    }
     if (!currentNote.value && noteList.value.length > 0) {
       await onSelectNote(noteList.value[0])
     }
@@ -60,10 +69,40 @@ async function loadNotes() {
 }
 
 async function onSelectCategory(categoryId) {
+  if (favoritesMode.value) {
+    return
+  }
   const selected = Number(categoryId || 0)
   query.categoryId = selected || null
   query.pageNum = 1
   await loadNotes()
+}
+
+async function onToggleCurrentStar() {
+  if (!currentNote.value?.id) {
+    return
+  }
+  const noteId = currentNote.value.id
+  const response = await toggleNoteStar(noteId)
+  if (response.code !== 200) {
+    return
+  }
+
+  const nextValue = currentNote.value.isStarred === 1 ? 0 : 1
+  currentNote.value.isStarred = nextValue
+  const listItem = noteList.value.find((note) => note.id === noteId)
+  if (listItem) {
+    listItem.isStarred = nextValue
+  }
+
+  if (favoritesMode.value && nextValue === 0) {
+    noteList.value = noteList.value.filter((note) => note.id !== noteId)
+    currentNote.value = null
+    backlinks.value = []
+    if (noteList.value.length > 0) {
+      await onSelectNote(noteList.value[0])
+    }
+  }
 }
 
 async function onAddCategory(payload) {
@@ -114,7 +153,7 @@ async function onDeleteCategory(categoryId) {
     return
   }
 
-  if (!window.confirm(`确认删除分类「${target.name}」？`)) {
+  if (!window.confirm(`确认删除分类“${target.name}”？`)) {
     return
   }
 
@@ -174,12 +213,24 @@ onMounted(async () => {
   await loadCategories()
   await loadNotes()
 })
+
+watch(
+  () => route.meta.favoritesOnly,
+  async () => {
+    query.pageNum = 1
+    query.categoryId = null
+    currentNote.value = null
+    backlinks.value = []
+    await loadNotes()
+  },
+)
 </script>
 
 <template>
   <div class="list-layout" :class="{ loading }">
     <aside class="col-left">
       <CategoryTree
+        v-if="!favoritesMode"
         :tree="categoryTree"
         :active-id="query.categoryId || 0"
         :rename-target-id="renameTargetId"
@@ -188,6 +239,10 @@ onMounted(async () => {
         @rename="onRenameCategory"
         @delete="onDeleteCategory"
       />
+      <div v-else class="filter-card">
+        <h3>收藏笔记</h3>
+        <p>这里只显示已收藏的笔记。</p>
+      </div>
     </aside>
 
     <section class="col-middle">
@@ -198,6 +253,9 @@ onMounted(async () => {
           <option value="createTime">最近创建</option>
           <option value="wordCount">字数优先</option>
         </select>
+        <button class="toolbar-btn save" :disabled="!currentNote" @click="onToggleCurrentStar">
+          {{ starButtonText }}
+        </button>
       </header>
       <div class="note-list">
         <NoteCard
@@ -207,7 +265,7 @@ onMounted(async () => {
           :active="currentNote?.id === note.id"
           @select="onSelectNote"
         />
-        <p v-if="noteList.length === 0" class="empty">暂无笔记</p>
+        <p v-if="noteList.length === 0" class="empty">{{ favoritesMode ? '暂无收藏笔记' : '暂无笔记' }}</p>
       </div>
     </section>
 
@@ -265,13 +323,14 @@ onMounted(async () => {
   padding: 12px;
   border-bottom: 1px solid var(--border);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 120px;
+  grid-template-columns: minmax(0, 1fr) 120px 88px;
   gap: 8px;
   align-items: center;
 }
 
 .search-input,
-.sort-select {
+.sort-select,
+.toolbar-btn {
   border: 1px solid var(--border);
   background: var(--bg-tertiary);
   color: var(--text-primary);
@@ -280,6 +339,39 @@ onMounted(async () => {
   padding: 0 10px;
   width: 100%;
   box-sizing: border-box;
+}
+
+.toolbar-btn {
+  cursor: pointer;
+}
+
+.toolbar-btn.save {
+  background: var(--accent);
+  color: #fff;
+  border-color: transparent;
+}
+
+.toolbar-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.filter-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  display: grid;
+  gap: 8px;
+}
+
+.filter-card h3 {
+  font-size: 18px;
+}
+
+.filter-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
 }
 
 .note-list {
