@@ -15,13 +15,13 @@ import org.springframework.stereotype.Service;
 @Slf4j
 public class AliyunMailSendServiceImpl implements MailSendService {
 
-    private static final String ACCESS_KEY_ID = System.getenv().getOrDefault("ALIYUN_MAIL_ACCESS_KEY_ID", "");
-    private static final String ACCESS_KEY_SECRET = System.getenv().getOrDefault("ALIYUN_MAIL_ACCESS_KEY_SECRET", "");
-    private static final String REGION_ID = System.getenv().getOrDefault("ALIYUN_MAIL_REGION_ID", "cn-hangzhou");
-    private static final String ACCOUNT_NAME = System.getenv().getOrDefault("ALIYUN_MAIL_ACCOUNT_NAME", "");
-    private static final String FROM_ALIAS = System.getenv().getOrDefault("ALIYUN_MAIL_FROM_ALIAS", "");
-    private static final String SUBJECT = System.getenv().getOrDefault("ALIYUN_MAIL_SUBJECT", "Registration verification code");
-    private static final String TAG_NAME = System.getenv().getOrDefault("ALIYUN_MAIL_TAG_NAME", "register");
+    private static final String ACCESS_KEY_ID = "LTAI5t9G2jUkD4DJphjEdadp";
+    private static final String ACCESS_KEY_SECRET = "zuJpploMzZZGaLiLqgIlUACtDLlxQp";
+    private static final String REGION_ID = "cn-hangzhou";
+    private static final String ACCOUNT_NAME = "regemail@agreelin.top";
+    private static final String FROM_ALIAS = "";
+    private static final String SUBJECT = "注册验证码";
+    private static final String TAG_NAME = "register";
 
     private final IAcsClient client;
 
@@ -47,22 +47,21 @@ public class AliyunMailSendServiceImpl implements MailSendService {
             client.getAcsResponse(request);
         } catch (ClientException exception) {
             log.error("Failed to send register email code to {}", email, exception);
-            throw new BusinessException(500, "Verification email failed to send, please try again later");
+            throw new BusinessException(500, "验证码邮件发送失败，请稍后重试");
         }
     }
 
     private String buildHtmlBody(String code, int expireMinutes) {
         return "<div style=\"font-family:Arial,'Microsoft YaHei',sans-serif;line-height:1.8;color:#222;\">"
-                + "<h2>Xueji registration verification code</h2>"
-                + "<p>Your verification code is:</p>"
+                + "<h2>学迹注册验证码</h2>"
+                + "<p>你的注册验证码为：</p>"
                 + "<p style=\"font-size:28px;font-weight:700;letter-spacing:6px;color:#e8834a;\">" + code + "</p>"
-                + "<p>The code is valid for " + expireMinutes + " minutes. Do not share it with others.</p>"
-                + "<p>If this was not your action, ignore this email.</p>"
+                + "<p>验证码 " + expireMinutes + " 分钟内有效，请勿泄露给他人。</p>"
+                + "<p>如非本人操作，请忽略本邮件。</p>"
                 + "</div>";
     }
 
     private String buildTextBody(String code, int expireMinutes) {
-        return "Xueji registration verification code: " + code + ". The code is valid for "
-                + expireMinutes + " minutes. Do not share it with others.";
+        return "学迹注册验证码：" + code + "。验证码 " + expireMinutes + " 分钟内有效，请勿泄露给他人。";
     }
 }

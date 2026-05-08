@@ -5,9 +5,9 @@ spring:
   application:
     name: xueji-backend
   datasource:
-    url: ${XUEJI_DB_URL:jdbc:mysql://localhost:3306/xueji_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
-    username: ${XUEJI_DB_USERNAME:root}
-    password: ${XUEJI_DB_PASSWORD:}
+    url: jdbc:mysql://localhost:3306/xueji_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: Qq3531043477.
     driver-class-name: com.mysql.cj.jdbc.Driver
   servlet:
     multipart:
@@ -28,8 +28,8 @@ mybatis-plus:
       logic-not-delete-value: 0
 
 jwt:
-  secret: ${XUEJI_JWT_SECRET:change-this-secret-before-production}
-  expiration: ${XUEJI_JWT_EXPIRATION:604800000}
+  secret: xueji-jwt-secret-key-must-be-256bit-long-for-hs256-algorithm
+  expiration: 604800000
 
 springdoc:
   swagger-ui:
