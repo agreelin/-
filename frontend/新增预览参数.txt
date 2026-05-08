@@ -1,0 +1,15 @@
+
+- `收藏`：`stats.starredNotes`
+- `草稿`：`stats.draftNotes`
+- `分类`：`stats.totalCategories`
+- `标签`：`stats.totalTags`
+- `高连接`：`stats.topConnectedNotes?.length`
+- `本月新增`：`stats.monthNewNotes`
+- `30日活跃`：从 `stats.recentTrend` 中统计 `count > 0` 的天数
+- `平均每篇链接`：`stats.totalLinks / stats.totalNotes`
+- `链接密度`：`stats.totalLinks / (stats.totalNotes * 2)`，用于估算知识网络连接程度
+- `周占月`：`stats.weekNewNotes / stats.monthNewNotes`
+- `平均每篇字数`：`stats.totalWords / stats.totalNotes`
+- `千字量`：`stats.totalWords / 1000`
+- `沉淀度`：`stats.totalWords / (stats.totalNotes * 1200)`，按每篇 1200 字作为参考值估算内容沉淀程度
+- 各卡片进度条：使用对应比例计算，并限制在 `8% ~ 100%`，避免空数据时完全看不见进度条。

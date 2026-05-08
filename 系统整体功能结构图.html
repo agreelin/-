@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>系统整体功能结构图</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px;
+      font-family: "Microsoft YaHei", Arial, sans-serif;
+      color: #111827;
+      background: #f8fafc;
+    }
+
+    .sheet {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+      padding: 28px 24px 34px;
+      background: #fff;
+      border: 1px solid #d1d5db;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .intro {
+      margin: 0 0 42px;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 980px;
+    }
+
+    .node {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 14px;
+      border: 2px solid #6b7280;
+      background: #fff;
+      font-size: 15px;
+      line-height: 1.25;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .root {
+      min-width: 310px;
+      font-weight: 700;
+    }
+
+    .root-line {
+      width: 2px;
+      height: 36px;
+      background: #6b7280;
+    }
+
+    .role-row {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      width: 860px;
+    }
+
+    .role-row::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 160px;
+      right: 160px;
+      height: 2px;
+      background: #6b7280;
+    }
+
+    .role-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 420px;
+    }
+
+    .role-stem {
+      width: 2px;
+      height: 36px;
+      background: #6b7280;
+    }
+
+    .role {
+      min-width: 128px;
+      font-weight: 700;
+    }
+
+    .module-line {
+      width: 100%;
+      height: 34px;
+      border-top: 2px solid #6b7280;
+      border-left: 2px solid #6b7280;
+      border-right: 2px solid #6b7280;
+      margin-top: 34px;
+      position: relative;
+    }
+
+    .module-line::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -34px;
+      width: 2px;
+      height: 34px;
+      background: #6b7280;
+      transform: translateX(-1px);
+    }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: 100%;
+      gap: 0;
+    }
+
+    .admin-modules {
+      grid-template-columns: repeat(4, 1fr);
+      width: 58%;
+    }
+
+    .module {
+      width: 46px;
+      height: 156px;
+      margin: 0 auto;
+      padding: 8px 4px;
+      writing-mode: vertical-rl;
+      letter-spacing: 2px;
+      white-space: normal;
+    }
+
+    .caption {
+      margin-top: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    @media (max-width: 1050px) {
+      body {
+        padding: 16px;
+      }
+
+      .sheet {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <h1>一、系统整体模块设计</h1>
+    <p class="intro">系统分为普通用户和管理员角色，整体功能结构如图所示。</p>
+
+    <section class="tree" aria-label="系统整体功能结构图">
+      <div class="node root">“学迹”个人笔记知识库网站</div>
+      <div class="root-line"></div>
+
+      <div class="role-row">
+        <div class="role-wrap">
+          <div class="role-stem"></div>
+          <div class="node role">用户模块</div>
+          <div class="module-line"></div>
+          <div class="modules">
+            <div class="node module">首页概览</div>
+            <div class="node module">笔记管理</div>
+            <div class="node module">回收站</div>
+            <div class="node module">知识图谱</div>
+            <div class="node module">笔记搜索</div>
+            <div class="node module">网页搜索</div>
+            <div class="node module">个人设置</div>
+            <div class="node module">备份设置</div>
+          </div>
+        </div>
+
+        <div class="role-wrap">
+          <div class="role-stem"></div>
+          <div class="node role">管理员模块</div>
+          <div class="module-line"></div>
+          <div class="modules admin-modules">
+            <div class="node module">管理概览</div>
+            <div class="node module">用户管理</div>
+            <div class="node module">操作日志</div>
+            <div class="node module">日志备份</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="caption">图 2 系统整体功能结构图</div>
+    </section>
+  </main>
+</body>
+</html>

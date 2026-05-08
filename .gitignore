@@ -1,0 +1,35 @@
+# Logs
+*.log
+*.err
+logs/
+
+# Node / frontend build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Java / Maven build output and local cache
+target/
+.m2/
+*.class
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Local temp / backup files
+tmp/
+*.xueji
+*.bkp
+chat_payload.json
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

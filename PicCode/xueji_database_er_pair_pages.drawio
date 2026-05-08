@@ -1,0 +1,601 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-05-08T00:00:00.000Z" agent="Codex" version="26.0.0" type="device">
+  <diagram id="xueji-er-pair-1" name="01 用户-登录记录">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_1" value="01 用户-登录记录 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_1" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_1_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_1_user_login_log" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;user_login_log（用户登录记录表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;login_date&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;login_count&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="170" />
+        </mxCell>
+        <mxCell id="edge_1_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_1_sys_user" target="right_1_user_login_log">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_1" value="图 4-1  01 用户-登录记录 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-2" name="02 用户-AI配置">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_2" value="02 用户-AI配置 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_2" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_2_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_2_ai_provider_config" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;ai_provider_config（用户AI配置表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK template_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;alias&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;base_url&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;api_key&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;model&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_default&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="352" />
+        </mxCell>
+        <mxCell id="edge_2_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_2_sys_user" target="right_2_ai_provider_config">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge_2_2" value="1 : N  active_provider_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="right_2_ai_provider_config" target="left_2_sys_user">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_2" value="图 4-2  02 用户-AI配置 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-3" name="03 AI模板-AI配置">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_3" value="03 AI模板-AI配置 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_3" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_3_ai_provider_template" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;ai_provider_template（AI提供商模板表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;name&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;slug&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;base_url&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;models&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;default_model&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;auth_header&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;auth_prefix&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;api_doc_url&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;logo_url&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;sort_order&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_active&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="430" />
+        </mxCell>
+        <mxCell id="right_3_ai_provider_config" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;ai_provider_config（用户AI配置表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK template_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;alias&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;base_url&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;api_key&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;model&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_default&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="352" />
+        </mxCell>
+        <mxCell id="edge_3_1" value="1 : N  template_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_3_ai_provider_template" target="right_3_ai_provider_config">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_3" value="图 4-3  03 AI模板-AI配置 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-4" name="04 用户-笔记分类">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_4" value="04 用户-笔记分类 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_4" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_4_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_4_note_category" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_category（笔记分类表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK parent_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;name&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;icon&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;sort_order&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="300" />
+        </mxCell>
+        <mxCell id="edge_4_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_4_sys_user" target="right_4_note_category">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_4" value="图 4-4  04 用户-笔记分类 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-5" name="05 分类-笔记主表">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_5" value="05 分类-笔记主表 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_5" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_5_note_category" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_category（笔记分类表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK parent_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;name&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;icon&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;sort_order&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="300" />
+        </mxCell>
+        <mxCell id="right_5_note_info" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_info（笔记主表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK category_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;title&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;summary&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;cover&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_top&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_starred&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;view_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;word_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;delete_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="482" />
+        </mxCell>
+        <mxCell id="edge_5_1" value="1 : N  category_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_5_note_category" target="right_5_note_info">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_5" value="图 4-5  05 分类-笔记主表 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-6" name="06 用户-笔记主表">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_6" value="06 用户-笔记主表 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_6" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_6_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_6_note_info" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_info（笔记主表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK category_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;title&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;summary&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;cover&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_top&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_starred&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;view_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;word_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;delete_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="482" />
+        </mxCell>
+        <mxCell id="edge_6_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_6_sys_user" target="right_6_note_info">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_6" value="图 4-6  06 用户-笔记主表 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-7" name="07 用户-标签">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_7" value="07 用户-标签 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_7" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_7_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_7_note_tag" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_tag（标签表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;name&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;color&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="248" />
+        </mxCell>
+        <mxCell id="edge_7_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_7_sys_user" target="right_7_note_tag">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_7" value="图 4-7  07 用户-标签 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-8" name="08 笔记-标签关联">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_8" value="08 笔记-标签关联 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_8" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_8_note_info" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_info（笔记主表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK category_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;title&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;summary&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;cover&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_top&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_starred&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;view_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;word_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;delete_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="482" />
+        </mxCell>
+        <mxCell id="right_8_note_tag_relation" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_tag_relation（笔记标签关联表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK tag_id&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="144" />
+        </mxCell>
+        <mxCell id="edge_8_1" value="1 : N  note_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_8_note_info" target="right_8_note_tag_relation">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_8" value="图 4-8  08 笔记-标签关联 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-9" name="09 标签-标签关联">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_9" value="09 标签-标签关联 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_9" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_9_note_tag" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_tag（标签表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;name&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;color&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="248" />
+        </mxCell>
+        <mxCell id="right_9_note_tag_relation" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_tag_relation（笔记标签关联表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK tag_id&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="144" />
+        </mxCell>
+        <mxCell id="edge_9_1" value="1 : N  tag_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_9_note_tag" target="right_9_note_tag_relation">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_9" value="图 4-9  09 标签-标签关联 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-10" name="10 笔记-历史版本">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_10" value="10 笔记-历史版本 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_10" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_10_note_info" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_info（笔记主表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK category_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;title&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;summary&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;cover&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_top&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_starred&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;view_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;word_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;delete_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="482" />
+        </mxCell>
+        <mxCell id="right_10_note_version" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_version（笔记历史版本表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;title&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;category_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;cover&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_top&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_starred&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;word_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;summary&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;version_no&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;change_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="456" />
+        </mxCell>
+        <mxCell id="edge_10_1" value="1 : N  note_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_10_note_info" target="right_10_note_version">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_10" value="图 4-10  10 笔记-历史版本 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-11" name="11 用户-历史版本">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_11" value="11 用户-历史版本 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_11" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_11_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_11_note_version" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_version（笔记历史版本表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;title&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;category_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;cover&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_top&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_starred&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;word_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;summary&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;version_no&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;change_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="456" />
+        </mxCell>
+        <mxCell id="edge_11_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_11_sys_user" target="right_11_note_version">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_11" value="图 4-11  11 用户-历史版本 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-12" name="12 笔记-附件">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_12" value="12 笔记-附件 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_12" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_12_note_info" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_info（笔记主表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK category_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;title&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;summary&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;cover&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_top&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_starred&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;view_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;word_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;delete_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="482" />
+        </mxCell>
+        <mxCell id="right_12_note_asset" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_asset（笔记附件表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;asset_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;origin_name&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;mime_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_ext&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_size&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_path&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;access_url&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;sha256&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;storage_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="456" />
+        </mxCell>
+        <mxCell id="edge_12_1" value="1 : N  note_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_12_note_info" target="right_12_note_asset">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_12" value="图 4-12  12 笔记-附件 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-13" name="13 用户-附件">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_13" value="13 用户-附件 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_13" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_13_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_13_note_asset" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_asset（笔记附件表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;asset_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;origin_name&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;mime_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_ext&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_size&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_path&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;access_url&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;sha256&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;storage_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="456" />
+        </mxCell>
+        <mxCell id="edge_13_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_13_sys_user" target="right_13_note_asset">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_13" value="图 4-13  13 用户-附件 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-14" name="14 笔记-AI对话">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_14" value="14 笔记-AI对话 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_14" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_14_note_info" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_info（笔记主表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK category_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;title&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;summary&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;cover&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_top&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_starred&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;view_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;word_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;delete_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="482" />
+        </mxCell>
+        <mxCell id="right_14_ai_chat_record" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;ai_chat_record（AI对话记录表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;tokens&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;session_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="274" />
+        </mxCell>
+        <mxCell id="edge_14_1" value="1 : N  note_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_14_note_info" target="right_14_ai_chat_record">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_14" value="图 4-14  14 笔记-AI对话 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-15" name="15 用户-AI对话">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_15" value="15 用户-AI对话 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_15" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_15_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_15_ai_chat_record" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;ai_chat_record（AI对话记录表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;tokens&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;session_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="274" />
+        </mxCell>
+        <mxCell id="edge_15_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_15_sys_user" target="right_15_ai_chat_record">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_15" value="图 4-15  15 用户-AI对话 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-16" name="16 用户-备份记录">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_16" value="16 用户-备份记录 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_16" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_16_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_16_backup_record" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;backup_record（用户备份记录表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_name&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_size&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;note_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;backup_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="274" />
+        </mxCell>
+        <mxCell id="edge_16_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_16_sys_user" target="right_16_backup_record">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_16" value="图 4-16  16 用户-备份记录 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-17" name="17 用户-操作日志">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_17" value="17 用户-操作日志 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_17" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_17_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_17_operation_log" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;operation_log（操作日志表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;module&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;operation&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;detail&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ip&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="248" />
+        </mxCell>
+        <mxCell id="edge_17_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_17_sys_user" target="right_17_operation_log">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_17" value="图 4-17  17 用户-操作日志 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-18" name="18 管理员-备份记录">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_18" value="18 管理员-备份记录 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_18" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_18_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_18_admin_backup_record" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;admin_backup_record（管理员备份记录表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK admin_user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;backup_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_name&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_path&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;file_size&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="274" />
+        </mxCell>
+        <mxCell id="edge_18_1" value="1 : N  admin_user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_18_sys_user" target="right_18_admin_backup_record">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_18" value="图 4-18  18 管理员-备份记录 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-19" name="19 用户-笔记链接">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_19" value="19 用户-笔记链接 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_19" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_19_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_19_note_link" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_link（笔记链接表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK source_note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK target_note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;link_text&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;link_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="248" />
+        </mxCell>
+        <mxCell id="edge_19_1" value="1 : N  user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_19_sys_user" target="right_19_note_link">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_19" value="图 4-19  19 用户-笔记链接 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-20" name="20 笔记-源链接">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_20" value="20 笔记-源链接 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_20" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_20_note_info" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_info（笔记主表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK category_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;title&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;summary&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;cover&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_top&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_starred&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;view_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;word_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;delete_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="482" />
+        </mxCell>
+        <mxCell id="right_20_note_link" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_link（笔记链接表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK source_note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK target_note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;link_text&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;link_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="248" />
+        </mxCell>
+        <mxCell id="edge_20_1" value="1 : N  source_note_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_20_note_info" target="right_20_note_link">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_20" value="图 4-20  20 笔记-源链接 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-21" name="21 笔记-目标链接">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_21" value="21 笔记-目标链接 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_21" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_21_note_info" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_info（笔记主表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK category_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;title&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;content&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;summary&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;cover&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_top&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;is_starred&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;view_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;word_count&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;delete_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="482" />
+        </mxCell>
+        <mxCell id="right_21_note_link" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_link（笔记链接表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK source_note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK target_note_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;link_text&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;link_type&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="248" />
+        </mxCell>
+        <mxCell id="edge_21_1" value="1 : N  target_note_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_21_note_info" target="right_21_note_link">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_21" value="图 4-21  21 笔记-目标链接 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-22" name="22 分类自关联">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_22" value="22 分类自关联 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_22" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_22_note_category" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;note_category（笔记分类表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK user_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK parent_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;name&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;icon&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;sort_order&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="300" />
+        </mxCell>
+        <mxCell id="edge_22_1" value="1 : N  parent_id" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=none;startArrow=none;strokeColor=#555555;fontSize=14;" edge="1" parent="1" source="left_22_note_category" target="left_22_note_category">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="caption_22" value="图 4-22  22 分类自关联 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="xueji-er-pair-23" name="23 用户-邮箱验证码">
+    <mxGraphModel dx="1200" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_23" value="23 用户-邮箱验证码 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=26;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="280" y="30" width="820" height="46" />
+        </mxCell>
+        <mxCell id="note_23" value="说明：SQL 未声明 FOREIGN KEY；图中 FK 与 1/N 按实际字段和业务代码使用关系绘制。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="250" y="82" width="880" height="34" />
+        </mxCell>
+        <mxCell id="left_23_sys_user" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;sys_user（用户表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;username&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;password&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;nickname&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;avatar&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;ai_shortcut&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#1f4e79;font-weight:normal'&gt;FK active_provider_id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;status&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;role&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;deleted&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="110" y="150" width="450" height="404" />
+        </mxCell>
+        <mxCell id="right_23_email_verification_code" value="&lt;div style='font-size:16px;font-weight:bold;text-align:center'&gt;email_verification_code（邮箱验证码表）&lt;/div&gt;&lt;hr size='1'/&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:bold'&gt;PK id&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;email&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;code&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;scene&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;used&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;send_ip&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;expire_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;verify_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;create_time&lt;/div&gt;&lt;div style='font-size:13px;text-align:left;color:#222222;font-weight:normal'&gt;update_time&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=4;shadow=1;fillColor=#ffffff;strokeColor=#333333;strokeWidth=2;spacing=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="820" y="150" width="450" height="326" />
+        </mxCell>
+        <mxCell id="no_relation_23" value="该表与另一表之间未在 SQL 中声明直接外键；按业务模块并列展示。" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=15;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="510" width="450" height="60" />
+        </mxCell>
+        <mxCell id="caption_23" value="图 4-23  23 用户-邮箱验证码 ER 图" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="470" y="910" width="460" height="42" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

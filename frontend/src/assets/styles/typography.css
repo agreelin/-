@@ -1,0 +1,24 @@
+:root {
+  --font-display: 'LXGW WenKai', 'STKaiti', serif;
+  --font-body: 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --font-code: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-ui: 'Noto Sans SC', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+code,
+pre {
+  font-family: var(--font-code);
+}

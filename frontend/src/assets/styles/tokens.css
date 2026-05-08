@@ -1,0 +1,100 @@
+:root {
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme='warm'] {
+  --bg-primary: #1e1a16;
+  --bg-secondary: #2a241d;
+  --bg-tertiary: #332c23;
+  --bg-card: #2e271f;
+  --accent: #e8834a;
+  --accent-light: #f0a070;
+  --accent-dim: rgba(232, 131, 74, 0.15);
+  --text-primary: #f0e8dc;
+  --text-secondary: #a89880;
+  --text-muted: #6b5f52;
+  --border: rgba(255, 255, 255, 0.06);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+[data-theme='minimal'] {
+  --bg-primary: #f5f5f5;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #ebebeb;
+  --bg-card: #ffffff;
+  --accent: #1a1a1a;
+  --accent-light: #333333;
+  --accent-dim: rgba(0, 0, 0, 0.06);
+  --text-primary: #0d0d0d;
+  --text-secondary: #666666;
+  --text-muted: #aaaaaa;
+  --border: rgba(0, 0, 0, 0.08);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+[data-theme='dark-tech'] {
+  --bg-primary: #0d0d0f;
+  --bg-secondary: #141418;
+  --bg-tertiary: #1c1c22;
+  --bg-card: #16161b;
+  --accent: #ff6b35;
+  --accent-light: #ff8f5e;
+  --accent-dim: rgba(255, 107, 53, 0.12);
+  --text-primary: #e8e8f0;
+  --text-secondary: #7878a0;
+  --text-muted: #44445a;
+  --border: rgba(255, 255, 255, 0.05);
+  --shadow: 0 4px 32px rgba(0, 0, 0, 0.6);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+[data-theme='forest'] {
+  --bg-primary: #131a15;
+  --bg-secondary: #1a2318;
+  --bg-tertiary: #222e1f;
+  --bg-card: #1e2a1b;
+  --accent: #5daa6f;
+  --accent-light: #7dc48e;
+  --accent-dim: rgba(93, 170, 111, 0.15);
+  --text-primary: #dceedd;
+  --text-secondary: #7a9e7e;
+  --text-muted: #4a6b4e;
+  --border: rgba(255, 255, 255, 0.06);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+[data-theme='ocean'] {
+  --bg-primary: #0d1520;
+  --bg-secondary: #101d2e;
+  --bg-tertiary: #152538;
+  --bg-card: #122033;
+  --accent: #38b2d8;
+  --accent-light: #60c8e8;
+  --accent-dim: rgba(56, 178, 216, 0.15);
+  --text-primary: #d0eaf8;
+  --text-secondary: #6898b8;
+  --text-muted: #3a5a78;
+  --border: rgba(255, 255, 255, 0.06);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}

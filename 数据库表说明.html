@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据库表说明</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 28px;
+      font-family: "SimSun", "Microsoft YaHei", Arial, sans-serif;
+      color: #000;
+      background: #f7f7f7;
+    }
+
+    .page {
+      width: min(980px, 100%);
+      margin: 0 auto;
+      padding: 28px 34px;
+      background: #fff;
+      border: 1px solid #d0d0d0;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 22px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      font-size: 16px;
+      line-height: 1.9;
+      text-indent: 2em;
+    }
+
+    .table-title {
+      display: table;
+      margin: 22px auto 6px;
+      padding: 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+      background: #fff;
+      border: 1px solid #d9d9d9;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      margin-bottom: 18px;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border: 1px solid #333;
+      padding: 7px 8px;
+      line-height: 1.45;
+      text-align: center;
+      vertical-align: middle;
+      word-break: break-word;
+    }
+
+    th {
+      background: #d9d9d9;
+      font-weight: 700;
+    }
+
+    td:nth-child(1),
+    td:nth-child(4) {
+      text-align: left;
+    }
+
+    .col-name { width: 18%; }
+    .col-type { width: 13%; }
+    .col-len { width: 9%; }
+    .col-desc { width: 38%; }
+    .col-key { width: 9%; }
+    .col-default { width: 13%; }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .page {
+        width: auto;
+        border: 0;
+        padding: 0;
+      }
+
+      table {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>三、数据库设计</h1>
+    <p class="intro">本系统根据功能需求共设计了用户表、邮箱验证码表、管理员备份记录表、AI提供商预设模板表、用户AI提供商配置表、用户登录记录表、笔记分类表、标签表、笔记主表、笔记历史版本表、笔记标签关联表、笔记双向链接表、AI对话记录表、备份操作记录表、操作日志表、笔记资源表共16张表，表结构和字段说明如表1-表16所示。</p>
+
+    <section>
+      <div class="table-title">表 1 用户表</div>
+      <table>
+        <thead><tr><th class="col-name">字段名称</th><th class="col-type">类型</th><th class="col-len">长度</th><th class="col-desc">字段说明</th><th class="col-key">主键</th><th class="col-default">默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>用户主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>username</td><td>varchar</td><td>50</td><td>登录用户名</td><td></td><td></td></tr>
+          <tr><td>password</td><td>varchar</td><td>255</td><td>BCrypt加密密码</td><td></td><td></td></tr>
+          <tr><td>nickname</td><td>varchar</td><td>50</td><td>用户昵称</td><td></td><td></td></tr>
+          <tr><td>email</td><td>varchar</td><td>100</td><td>用户邮箱</td><td></td><td></td></tr>
+          <tr><td>avatar</td><td>varchar</td><td>255</td><td>头像地址</td><td></td><td></td></tr>
+          <tr><td>ai_shortcut</td><td>varchar</td><td>30</td><td>调用AI功能的快捷键</td><td></td><td>Ctrl+Space</td></tr>
+          <tr><td>active_provider_id</td><td>bigint</td><td></td><td>当前启用的AI提供商配置编号</td><td></td><td>NULL</td></tr>
+          <tr><td>status</td><td>tinyint</td><td></td><td>用户状态，1正常，0禁用</td><td></td><td>1</td></tr>
+          <tr><td>role</td><td>varchar</td><td>20</td><td>用户角色，USER普通用户，ADMIN管理员</td><td></td><td>USER</td></tr>
+          <tr><td>deleted</td><td>tinyint</td><td></td><td>逻辑删除标识，0未删除，1已删除</td><td></td><td>0</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+          <tr><td>update_time</td><td>datetime</td><td></td><td>更新时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 2 邮箱验证码表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>验证码主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>email</td><td>varchar</td><td>100</td><td>接收验证码的邮箱</td><td></td><td></td></tr>
+          <tr><td>code</td><td>varchar</td><td>10</td><td>邮箱验证码</td><td></td><td></td></tr>
+          <tr><td>scene</td><td>varchar</td><td>30</td><td>使用场景，如注册</td><td></td><td></td></tr>
+          <tr><td>used</td><td>tinyint</td><td></td><td>是否已使用，0未使用，1已使用</td><td></td><td>0</td></tr>
+          <tr><td>send_ip</td><td>varchar</td><td>64</td><td>发送验证码请求IP</td><td></td><td></td></tr>
+          <tr><td>expire_time</td><td>datetime</td><td></td><td>验证码过期时间</td><td></td><td></td></tr>
+          <tr><td>verify_time</td><td>datetime</td><td></td><td>验证码校验时间</td><td></td><td>NULL</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+          <tr><td>update_time</td><td>datetime</td><td></td><td>更新时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 3 管理员备份记录表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>管理员备份记录编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>admin_user_id</td><td>bigint</td><td></td><td>管理员用户编号</td><td></td><td></td></tr>
+          <tr><td>backup_type</td><td>varchar</td><td>50</td><td>备份类型</td><td></td><td></td></tr>
+          <tr><td>file_name</td><td>varchar</td><td>255</td><td>备份文件名称</td><td></td><td></td></tr>
+          <tr><td>file_path</td><td>varchar</td><td>500</td><td>备份文件路径</td><td></td><td></td></tr>
+          <tr><td>file_size</td><td>bigint</td><td></td><td>备份文件大小</td><td></td><td>0</td></tr>
+          <tr><td>status</td><td>varchar</td><td>30</td><td>备份状态</td><td></td><td>SUCCESS</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 4 AI提供商预设模板表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>模板主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>name</td><td>varchar</td><td>50</td><td>提供商名称</td><td></td><td></td></tr>
+          <tr><td>slug</td><td>varchar</td><td>30</td><td>提供商唯一标识</td><td></td><td></td></tr>
+          <tr><td>base_url</td><td>varchar</td><td>255</td><td>默认接口基础地址</td><td></td><td></td></tr>
+          <tr><td>models</td><td>json</td><td></td><td>支持的模型列表</td><td></td><td></td></tr>
+          <tr><td>default_model</td><td>varchar</td><td>100</td><td>默认推荐模型</td><td></td><td></td></tr>
+          <tr><td>auth_header</td><td>varchar</td><td>50</td><td>鉴权请求头名称</td><td></td><td>Authorization</td></tr>
+          <tr><td>auth_prefix</td><td>varchar</td><td>20</td><td>鉴权前缀</td><td></td><td>Bearer</td></tr>
+          <tr><td>api_doc_url</td><td>varchar</td><td>255</td><td>官方文档地址</td><td></td><td></td></tr>
+          <tr><td>logo_url</td><td>varchar</td><td>255</td><td>提供商图标地址</td><td></td><td></td></tr>
+          <tr><td>sort_order</td><td>int</td><td></td><td>展示排序值</td><td></td><td>0</td></tr>
+          <tr><td>is_active</td><td>tinyint</td><td></td><td>是否启用模板</td><td></td><td>1</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+          <tr><td>update_time</td><td>datetime</td><td></td><td>更新时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 5 用户AI提供商配置表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>配置主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>所属用户编号</td><td></td><td></td></tr>
+          <tr><td>template_id</td><td>bigint</td><td></td><td>关联的AI模板编号</td><td></td><td>NULL</td></tr>
+          <tr><td>alias</td><td>varchar</td><td>50</td><td>用户自定义配置别名</td><td></td><td></td></tr>
+          <tr><td>base_url</td><td>varchar</td><td>255</td><td>实际接口基础地址</td><td></td><td></td></tr>
+          <tr><td>api_key</td><td>varchar</td><td>500</td><td>用户填写的API密钥</td><td></td><td></td></tr>
+          <tr><td>model</td><td>varchar</td><td>100</td><td>用户选择的模型名称</td><td></td><td></td></tr>
+          <tr><td>is_default</td><td>tinyint</td><td></td><td>是否为默认配置，1默认，NULL非默认</td><td></td><td>NULL</td></tr>
+          <tr><td>deleted</td><td>tinyint</td><td></td><td>逻辑删除标识</td><td></td><td>0</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+          <tr><td>update_time</td><td>datetime</td><td></td><td>更新时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 6 用户登录记录表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>登录记录编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>用户编号</td><td></td><td></td></tr>
+          <tr><td>login_date</td><td>date</td><td></td><td>登录日期</td><td></td><td></td></tr>
+          <tr><td>login_count</td><td>int</td><td></td><td>当日登录次数</td><td></td><td>1</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 7 笔记分类表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>分类主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>所属用户编号</td><td></td><td></td></tr>
+          <tr><td>parent_id</td><td>bigint</td><td></td><td>父分类编号，0表示根分类</td><td></td><td>0</td></tr>
+          <tr><td>name</td><td>varchar</td><td>50</td><td>分类名称</td><td></td><td></td></tr>
+          <tr><td>icon</td><td>varchar</td><td>50</td><td>分类图标</td><td></td><td></td></tr>
+          <tr><td>sort_order</td><td>int</td><td></td><td>分类排序值</td><td></td><td>0</td></tr>
+          <tr><td>deleted</td><td>tinyint</td><td></td><td>逻辑删除标识</td><td></td><td>0</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+          <tr><td>update_time</td><td>datetime</td><td></td><td>更新时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 8 标签表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>标签主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>所属用户编号</td><td></td><td></td></tr>
+          <tr><td>name</td><td>varchar</td><td>30</td><td>标签名称</td><td></td><td></td></tr>
+          <tr><td>color</td><td>varchar</td><td>20</td><td>标签颜色</td><td></td><td>#409EFF</td></tr>
+          <tr><td>deleted</td><td>tinyint</td><td></td><td>逻辑删除标识</td><td></td><td>0</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+          <tr><td>update_time</td><td>datetime</td><td></td><td>更新时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 9 笔记主表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>笔记主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>所属用户编号</td><td></td><td></td></tr>
+          <tr><td>category_id</td><td>bigint</td><td></td><td>所属分类编号</td><td></td><td>0</td></tr>
+          <tr><td>title</td><td>varchar</td><td>200</td><td>笔记标题</td><td></td><td></td></tr>
+          <tr><td>content</td><td>longtext</td><td></td><td>Markdown格式笔记正文</td><td></td><td></td></tr>
+          <tr><td>summary</td><td>varchar</td><td>500</td><td>笔记摘要</td><td></td><td></td></tr>
+          <tr><td>cover</td><td>varchar</td><td>255</td><td>笔记封面地址</td><td></td><td></td></tr>
+          <tr><td>is_top</td><td>tinyint</td><td></td><td>是否置顶</td><td></td><td>0</td></tr>
+          <tr><td>is_starred</td><td>tinyint</td><td></td><td>是否收藏</td><td></td><td>0</td></tr>
+          <tr><td>view_count</td><td>int</td><td></td><td>浏览次数</td><td></td><td>0</td></tr>
+          <tr><td>word_count</td><td>int</td><td></td><td>笔记字数</td><td></td><td>0</td></tr>
+          <tr><td>status</td><td>tinyint</td><td></td><td>笔记状态，1正常，0草稿</td><td></td><td>1</td></tr>
+          <tr><td>deleted</td><td>tinyint</td><td></td><td>逻辑删除标识</td><td></td><td>0</td></tr>
+          <tr><td>delete_time</td><td>datetime</td><td></td><td>删除时间</td><td></td><td>NULL</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+          <tr><td>update_time</td><td>datetime</td><td></td><td>更新时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 10 笔记历史版本表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>历史版本主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>note_id</td><td>bigint</td><td></td><td>对应笔记编号</td><td></td><td></td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>所属用户编号</td><td></td><td></td></tr>
+          <tr><td>title</td><td>varchar</td><td>200</td><td>快照标题</td><td></td><td></td></tr>
+          <tr><td>content</td><td>longtext</td><td></td><td>快照正文</td><td></td><td></td></tr>
+          <tr><td>category_id</td><td>bigint</td><td></td><td>快照分类编号</td><td></td><td>0</td></tr>
+          <tr><td>cover</td><td>varchar</td><td>255</td><td>快照封面地址</td><td></td><td></td></tr>
+          <tr><td>status</td><td>tinyint</td><td></td><td>快照状态</td><td></td><td>1</td></tr>
+          <tr><td>is_top</td><td>tinyint</td><td></td><td>快照置顶状态</td><td></td><td>0</td></tr>
+          <tr><td>is_starred</td><td>tinyint</td><td></td><td>快照收藏状态</td><td></td><td>0</td></tr>
+          <tr><td>word_count</td><td>int</td><td></td><td>快照字数</td><td></td><td>0</td></tr>
+          <tr><td>summary</td><td>varchar</td><td>500</td><td>快照摘要</td><td></td><td></td></tr>
+          <tr><td>version_no</td><td>int</td><td></td><td>版本号</td><td></td><td></td></tr>
+          <tr><td>change_type</td><td>varchar</td><td>30</td><td>变更类型</td><td></td><td></td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 11 笔记标签关联表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>关联记录主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>note_id</td><td>bigint</td><td></td><td>笔记编号</td><td></td><td></td></tr>
+          <tr><td>tag_id</td><td>bigint</td><td></td><td>标签编号</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 12 笔记双向链接表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>链接记录主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>所属用户编号</td><td></td><td></td></tr>
+          <tr><td>source_note_id</td><td>bigint</td><td></td><td>源笔记编号</td><td></td><td></td></tr>
+          <tr><td>target_note_id</td><td>bigint</td><td></td><td>目标笔记编号</td><td></td><td></td></tr>
+          <tr><td>link_text</td><td>varchar</td><td>200</td><td>链接锚文本</td><td></td><td></td></tr>
+          <tr><td>link_type</td><td>varchar</td><td>20</td><td>链接类型</td><td></td><td>REFERENCE</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 13 AI对话记录表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>AI对话记录编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>所属用户编号</td><td></td><td></td></tr>
+          <tr><td>note_id</td><td>bigint</td><td></td><td>关联笔记编号</td><td></td><td></td></tr>
+          <tr><td>role</td><td>varchar</td><td>20</td><td>消息角色</td><td></td><td></td></tr>
+          <tr><td>content</td><td>text</td><td></td><td>消息内容</td><td></td><td></td></tr>
+          <tr><td>tokens</td><td>int</td><td></td><td>消耗token数量</td><td></td><td>0</td></tr>
+          <tr><td>session_id</td><td>varchar</td><td>64</td><td>会话分组编号</td><td></td><td></td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 14 备份操作记录表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>备份记录编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>所属用户编号</td><td></td><td></td></tr>
+          <tr><td>file_name</td><td>varchar</td><td>255</td><td>备份文件名称</td><td></td><td></td></tr>
+          <tr><td>file_size</td><td>bigint</td><td></td><td>备份文件大小</td><td></td><td></td></tr>
+          <tr><td>note_count</td><td>int</td><td></td><td>备份笔记数量</td><td></td><td></td></tr>
+          <tr><td>backup_type</td><td>varchar</td><td>20</td><td>备份类型</td><td></td><td>FULL</td></tr>
+          <tr><td>status</td><td>varchar</td><td>20</td><td>备份状态</td><td></td><td>SUCCESS</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 15 操作日志表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>操作日志编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>操作用户编号</td><td></td><td></td></tr>
+          <tr><td>module</td><td>varchar</td><td>50</td><td>操作所属模块</td><td></td><td></td></tr>
+          <tr><td>operation</td><td>varchar</td><td>50</td><td>操作类型</td><td></td><td></td></tr>
+          <tr><td>detail</td><td>varchar</td><td>500</td><td>操作详情</td><td></td><td></td></tr>
+          <tr><td>ip</td><td>varchar</td><td>50</td><td>操作IP地址</td><td></td><td></td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <div class="table-title">表 16 笔记资源表</div>
+      <table>
+        <thead><tr><th>字段名称</th><th>类型</th><th>长度</th><th>字段说明</th><th>主键</th><th>默认值</th></tr></thead>
+        <tbody>
+          <tr><td>id</td><td>bigint</td><td></td><td>资源主键编号</td><td>主键</td><td>自增</td></tr>
+          <tr><td>user_id</td><td>bigint</td><td></td><td>所属用户编号</td><td></td><td></td></tr>
+          <tr><td>note_id</td><td>bigint</td><td></td><td>关联笔记编号</td><td></td><td>NULL</td></tr>
+          <tr><td>asset_type</td><td>varchar</td><td>20</td><td>资源类型</td><td></td><td></td></tr>
+          <tr><td>origin_name</td><td>varchar</td><td>255</td><td>原始文件名称</td><td></td><td>NULL</td></tr>
+          <tr><td>mime_type</td><td>varchar</td><td>120</td><td>文件MIME类型</td><td></td><td>NULL</td></tr>
+          <tr><td>file_ext</td><td>varchar</td><td>20</td><td>文件扩展名</td><td></td><td>NULL</td></tr>
+          <tr><td>file_size</td><td>bigint</td><td></td><td>文件大小</td><td></td><td>NULL</td></tr>
+          <tr><td>file_path</td><td>varchar</td><td>500</td><td>文件存储路径</td><td></td><td></td></tr>
+          <tr><td>access_url</td><td>varchar</td><td>500</td><td>文件访问地址</td><td></td><td></td></tr>
+          <tr><td>sha256</td><td>varchar</td><td>128</td><td>文件SHA256摘要</td><td></td><td>NULL</td></tr>
+          <tr><td>storage_type</td><td>varchar</td><td>20</td><td>存储类型</td><td></td><td>local</td></tr>
+          <tr><td>deleted</td><td>tinyint</td><td></td><td>逻辑删除标识</td><td></td><td>0</td></tr>
+          <tr><td>create_time</td><td>datetime</td><td></td><td>创建时间</td><td></td><td>NULL</td></tr>
+          <tr><td>update_time</td><td>datetime</td><td></td><td>更新时间</td><td></td><td>NULL</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
